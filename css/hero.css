@@ -1,0 +1,64 @@
+/* 첫 화면: 큰 이름과 부채꼴 카드 */
+.hero { position: relative; overflow: clip; display: flex; flex-direction: column; min-height: min(calc(100svh - 64px), 1000px); text-align: center; padding-top: clamp(20px, 5vh, 56px); }
+.hero__name { display: flex; justify-content: center; gap: .22em; font-size: clamp(96px, 17vw, 236px); line-height: 1; letter-spacing: -.045em; user-select: none; -webkit-user-select: none; }
+:lang(en) .hero__name { font-size: clamp(58px, 11.4vw, 168px); }
+.word { display: inline-flex; }
+.letter { display: inline-block; font-weight: 400; }
+.hero__role { margin-top: clamp(14px, 2.4vh, 26px); padding: 0 var(--edge); font-size: clamp(18px, 1.7vw, 23px); font-weight: 680; letter-spacing: -.015em; }
+.hero__lede { max-width: 34em; margin: 6px auto clamp(14px, 3vh, 34px); padding: 0 var(--edge); color: var(--soft); text-wrap: balance; }
+
+.wheel { position: relative; height: calc(var(--w, 260px) * 1.4 + 62px); margin-top: auto; flex: none; touch-action: pan-y; cursor: grab; user-select: none; -webkit-user-select: none; }
+.wheel.is-held { cursor: grabbing; }
+.wheel__hub { position: absolute; left: 50%; top: calc(var(--r, 1200px) + 34px); }
+.card { position: absolute; left: calc(var(--w, 260px) / -2); top: 0; width: var(--w, 260px); aspect-ratio: 5 / 7; transform-origin: 50% 0; will-change: transform; text-decoration: none; text-align: left; -webkit-touch-callout: none; }
+.card:focus-visible { outline: 0; }
+.card:focus-visible .card__face { outline: 4px solid var(--ink); outline-offset: 4px; }
+.card__face {
+  position: relative; display: block; height: 100%; overflow: hidden; border-radius: 22px; color: var(--ink); background: var(--wash);
+  transition: transform .5s var(--ease);
+}
+@media (hover: hover) { .wheel:not(.is-held) .card:hover .card__face { transform: translateY(-20px); } }
+.card:active .card__face { transform: scale(.97); transition-duration: .08s; }
+.card__face img { position: absolute; left: 16px; right: 16px; top: 90px; width: calc(100% - 32px); height: calc(100% - 90px); border-radius: 14px 14px 0 0; object-fit: cover; object-position: 50% 0; }
+.card__text { position: absolute; z-index: 1; left: 20px; right: 18px; top: 18px; }
+.card__text strong { display: block; font-size: 21px; font-weight: 760; letter-spacing: -.025em; line-height: 1.2; }
+.card__text small { display: block; margin-top: 3px; font-size: 14px; font-weight: 520; line-height: 1.35; }
+.card__big { position: absolute; left: 15px; top: 28%; font-size: calc(var(--w, 260px) * .385); font-weight: 860; letter-spacing: -.065em; font-variant-numeric: tabular-nums; }
+.card--pic .card__face { color: #fff; background: var(--night); }
+.card--num .card__art { position: absolute; left: 20px; right: 20px; top: 62%; height: 12px; border-radius: 6px; background: var(--wrong); }
+.card--num .card__art::before, .card--num .card__art::after { content: ""; position: absolute; left: 0; top: 26px; height: 12px; border-radius: 6px; }
+.card--num .card__art::before { right: 0; background: var(--line); }
+.card--num .card__art::after { width: 2.7%; min-width: 9px; background: var(--ink); }
+.card--gate .card__face { background: var(--yellow); color: var(--on-yellow); }
+.card--gate .card__art { position: absolute; right: -14px; top: 58%; width: 92%; height: 24px; border-radius: 12px 0 0 12px; background: repeating-linear-gradient(115deg, #15161a 0 26px, #fff 26px 52px); transform-origin: 100% 50%; transform: rotate(18deg); transition: transform .6s var(--ease); }
+@media (hover: hover) { .card--gate:hover .card__art { transform: rotate(48deg); } }
+.card--dots .card__art { position: absolute; inset: 94px 18px 20px; background: radial-gradient(circle at 50% 50%, var(--wrong) 0 5px, transparent 5.6px) 0 0 / 19px 19px; }
+.card--wall .card__face { background: var(--night); color: #f4f4f1; }
+.card--wall .card__art { position: absolute; left: 0; right: 0; top: 58%; height: 16%; background: radial-gradient(circle, #f4f4f1 0 3.5px, transparent 4px) 6px 0 / 27px 21px; -webkit-mask: linear-gradient(90deg, #000 62%, transparent 62%); mask: linear-gradient(90deg, #000 62%, transparent 62%); }
+.card--wall .card__face::after { content: ""; position: absolute; left: 65%; top: 54%; width: 22px; height: 24%; background: repeating-linear-gradient(90deg, var(--yellow) 0 4px, transparent 4px 9px); }
+
+.wheel__nav { position: absolute; z-index: 30; left: max(var(--edge), calc((100% - var(--wide)) / 2)); right: max(var(--edge), calc((100% - var(--wide)) / 2)); bottom: calc(var(--w, 260px) * 1.4 - 24px); display: flex; justify-content: space-between; pointer-events: none; }
+.round { display: grid; place-items: center; width: 52px; height: 52px; border-radius: 50%; background: var(--yellow); color: var(--on-yellow); pointer-events: auto; touch-action: manipulation; transition: transform .4s var(--ease), background-color .15s; }
+.round:hover { background: var(--yellow-down); }
+.round svg { width: 24px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+
+/* 좁은 화면에서는 부채 양옆이 덜 내려가므로 단추를 카드 위로 올린다 */
+@media (max-width: 860px) {
+  .hero__lede { margin-bottom: 40px; }
+  .wheel__nav { bottom: calc(var(--w, 260px) * 1.4 + 38px); }
+}
+@media (max-width: 560px) {
+  .hero__name { font-size: 29vw; }
+  :lang(en) .hero__name { flex-direction: column; align-items: center; font-size: 21vw; line-height: .96; }
+  .wheel { height: calc(var(--w, 234px) * 1.4 + 64px); }
+  .card__text { left: 15px; right: 12px; top: 14px; }
+  .card__text strong { font-size: 18px; }
+  .card__text small { font-size: 13px; }
+  .card__face img { left: 12px; right: 12px; top: 78px; width: calc(100% - 24px); height: calc(100% - 78px); }
+  .card--dots .card__art { inset: 82px 14px 16px; }
+}
+
+/* 카드가 무대로 날아가는 동안: 쪽을 가리는 막과 날아가는 카드 */
+.veil { position: fixed; inset: 0; z-index: 50; background: var(--paper); opacity: 0; pointer-events: none; will-change: opacity; }
+.fly.card { position: fixed; left: 0; top: 0; z-index: 51; transform-origin: 50% 50%; pointer-events: none; will-change: transform, opacity; }
+.fly .card__face { visibility: visible !important; transform: none !important; }

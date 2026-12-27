@@ -2,100 +2,241 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>이우석 · Wooseok Lee — 풀스택 개발자</title>
-<meta name="description" content="풀스택 개발자 이우석의 포트폴리오. AI 코딩 에이전트로 만들고 모든 변경을 직접 검증합니다. Full-stack engineer Wooseok Lee, Seoul area (GMT+9).">
-<meta name="theme-color" content="#0F766E">
-<meta property="og:title" content="Wooseok Lee · 이우석 — Full-Stack Engineer">
-<meta property="og:description" content="Builds with AI coding agents, verifies every change himself. Results with the evidence behind each number.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>이우석 · Wooseok Lee — 눌러 보는 이력서</title>
+<meta name="description" content="풀스택 개발자 이우석의 눌러 보는 이력서. 40.7초 조회를 1.1초로 줄인 일, 직접 만든 게임까지 화면에서 만져 볼 수 있습니다. An interactive resume by full-stack engineer Wooseok Lee.">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#16171a" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://sinabro-wooseok.github.io/">
+<meta property="og:title" content="Wooseok Lee · 이우석 — A resume you can play with">
+<meta property="og:description" content="Race a 40.7s query against its 1.1s rewrite, close 279 open nights, play one round of my game.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://sinabro-wooseok.github.io/">
-<meta property="og:image" content="https://sinabro-wooseok.github.io/assets/og-20261013.png">
+<meta property="og:image" content="https://sinabro-wooseok.github.io/assets/og-20261227.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Wooseok Lee portfolio">
+<meta property="og:image:alt" content="이우석, 눌러 보는 이력서의 첫 화면">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="icon" href="favicon.ico" sizes="any">
-<link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
-<link rel="stylesheet" href="style.css?v=20261013d">
+<link rel="icon" href="favicon.svg?v=20261227" type="image/svg+xml">
+<link rel="icon" href="favicon.ico?v=20261227" sizes="any">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=20261227">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/wanteddev/wanted-sans@v1.0.3/packages/wanted-sans/fonts/webfonts/variable/split/WantedSansVariable.min.css">
+<link rel="stylesheet" href="css/base.css?v=20261227">
+<link rel="stylesheet" href="css/hero.css?v=20261227">
+<link rel="stylesheet" href="css/demos.css?v=20261227">
+<link rel="stylesheet" href="css/play.css?v=20261227">
+<link rel="stylesheet" href="css/sections.css?v=20261227">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"이우석","alternateName":"Wooseok Lee","jobTitle":"Full-Stack Engineer, Head of Technology & Operations","worksFor":{"@type":"Organization","name":"Wehome","url":"https://www.wehome.me"},"url":"https://sinabro-wooseok.github.io/","sameAs":["https://github.com/Sinabro-wooseok","https://www.linkedin.com/in/%EC%9A%B0%EC%84%9D-%EC%9D%B4-77a868433/"]}</script>
+<script type="module" src="js/main.js?v=20261227"></script>
+<noscript><style>.wheel, .wheel__nav, .race, .nights, .gate, .ferry, .count, .seg, .odo, .ink__hint, .wall__ctrl, #wall-canvas, .btn--go, #ferry-new, .lang, #results, #experience, #how, #skills { display: none !important; }</style></noscript>
 </head>
-<body>
+<body id="top">
 <a class="skip" href="#main">본문으로 / Skip to content</a>
-<div class="wrap layout">
-  <header class="side">
-    <div class="lang" role="group" aria-label="Language">
-      <button type="button" data-lang="ko">한</button>
-      <button type="button" data-lang="en">EN</button>
+
+<header class="bar">
+  <a class="bar__name" href="#top" data-i="name">이우석</a>
+  <nav class="bar__nav" aria-label="Sections">
+    <a href="#projects" data-i="nav_work">해 보기</a>
+    <a href="#results" data-i="nav_results">성과</a>
+    <a href="#experience" data-i="nav_exp">경력</a>
+    <a href="#contact" data-i="nav_contact">연락</a>
+  </nav>
+  <a class="pill" id="pill" href="#demo-race"><span id="pill-text"></span></a>
+  <div class="lang" role="group" aria-label="Language">
+    <button type="button" data-lang="ko" aria-label="한국어">한</button>
+    <button type="button" data-lang="en" aria-label="English">EN</button>
+  </div>
+  <a class="btn btn--ink" href="assets/Wooseok_Lee_Resume_KO.pdf" target="_blank" rel="noopener" data-pdf="ko" data-pdf-en="en" data-i="pdf">PDF 이력서</a>
+</header>
+
+<main id="main">
+  <section class="hero" aria-labelledby="hero-name">
+    <h1 class="hero__name" id="hero-name" aria-label="이우석">이우석</h1>
+    <p class="hero__role" data-i="role">풀스택 개발자, 위홈 기술·운영 총괄</p>
+    <p class="hero__lede" data-i="lede">2017년부터 웹을 만들어 왔습니다. 카드마다 직접 고치거나 만든 일이 하나씩 있으니 눌러 보세요.</p>
+    <noscript><p class="noscript">이 페이지는 자바스크립트로 움직입니다. <a href="assets/Wooseok_Lee_Resume_KO.pdf">PDF 이력서</a>(<a href="assets/Wooseok_Lee_Resume_EN.pdf" lang="en">English PDF</a>)를 보시거나 woosuk547@naver.com으로 연락 주세요.</p></noscript>
+    <div class="wheel" id="wheel" role="group" aria-label="해 볼 것 여덟 가지">
+      <div class="wheel__hub" id="hub"></div>
     </div>
-    <h1 class="name" data-i="name"></h1>
-    <p class="role" data-i="role"></p>
-    <p class="tag" data-i="tagline"></p>
-    <nav class="toc" aria-label="Sections">
-      <a href="#about" data-i="nav_about"></a>
-      <a href="#experience" data-i="nav_exp"></a>
-      <a href="#projects" data-i="nav_work"></a>
-      <a href="#results" data-i="nav_results"></a>
-      <a href="#how" data-i="nav_how"></a>
-      <a href="#skills" data-i="nav_skills"></a>
-    </nav>
-    <div class="cta">
-      <a class="btn" href="assets/Wooseok_Lee_Resume_EN.pdf" target="_blank" rel="noopener" data-i="pdf"></a>
-      <a class="btn ghost" href="mailto:woosuk547@naver.com" data-i="mail"></a>
+    <div class="wheel__nav">
+      <button type="button" class="round" id="prev" aria-label="이전 카드"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5 8 12l6.5 7"/></svg></button>
+      <button type="button" class="round" id="next" aria-label="다음 카드"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 5 16 12l-6.5 7"/></svg></button>
     </div>
-    <ul class="links">
-      <li><a href="https://github.com/Sinabro-wooseok" target="_blank" rel="noopener">GitHub</a></li>
-      <li><a href="https://www.linkedin.com/in/%EC%9A%B0%EC%84%9D-%EC%9D%B4-77a868433" target="_blank" rel="noopener">LinkedIn</a></li>
-      <li><a href="mailto:woosuk547@naver.com">woosuk547@naver.com</a></li>
-    </ul>
-    <p class="where" data-i="where"></p>
-  </header>
+  </section>
 
-  <main id="main">
-    <section id="about" class="sec">
-      <h2 class="h" data-i="nav_about"></h2>
-      <div id="about-body" class="about"></div>
-      <ul class="kpi" id="kpi"></ul>
-    </section>
+  <div id="projects">
+    <article class="demo" id="demo-race">
+      <div class="demo__head">
+        <h2 data-i="race_h">40.7초 걸리던 조회를 1.1초로</h2>
+        <p data-i="race_p">후기를 요청할 예약을 고르는 쿼리입니다. 실제 걸린 시간 그대로 돌려 보세요. 지루하면 그냥 내려가도 됩니다. 옛 조회는 화면 위에서 계속 시간을 셉니다.</p>
+      </div>
+      <div class="stage race">
+        <div class="seg" id="race-tabs" role="group"></div>
+        <div class="race__lanes" id="race-lanes"></div>
+        <div class="stage__foot">
+          <button type="button" class="btn btn--go" id="race-run" data-i="race_run">조회하기</button>
+          <p class="stage__say" id="race-say" aria-live="polite"></p>
+        </div>
+      </div>
+      <p class="how" data-i="race_how">같은 쿼리와 같은 데이터로 바꾸기 전과 뒤의 응답 시간을 쟀습니다. 한 시점의 측정값입니다.</p>
+    </article>
 
-    <section id="experience" class="sec">
-      <h2 class="h" data-i="h_exp"></h2>
-      <ol class="exp" id="exp"></ol>
-    </section>
+    <article class="demo demo--split" id="demo-nights">
+      <div class="demo__side">
+        <h2 data-i="nights_h">이미 예약된 279박이 열려 있었습니다</h2>
+        <p data-i="nights_p">에어비앤비에서 예약된 날인데 위홈에서 또 예약할 수 있던 밤입니다. 점 하나가 하룻밤입니다. 문질러 닫아 보세요.</p>
+        <p class="count"><b id="nights-left">279</b><span data-i="nights_unit">박 남음</span></p>
+        <button type="button" class="btn btn--go" id="nights-run"></button>
+        <p class="how" data-i="nights_how">동기화 버그 4개를 고쳐, 손님이 잘못 예약할 수 있던 279박이 0박이 됐습니다. 열린 날이 남은 숙소는 49곳에서 8곳으로 줄었고, 그날들은 예약되지 않습니다.</p>
+      </div>
+      <div class="stage nights" id="nights-grid" aria-hidden="true"></div>
+    </article>
 
-    <section id="projects" class="sec">
-      <h2 class="h" data-i="h_work"></h2>
-      <div id="projects-body"></div>
-    </section>
+    <article class="demo" id="demo-wall">
+      <div class="stage wall">
+        <canvas id="wall-canvas" aria-hidden="true"></canvas>
+        <div class="wall__text">
+          <h2 data-i="wall_h">분당 600번 두드리던 크롤러를 50번으로</h2>
+          <p data-i="wall_p">진짜 브라우저인 척하는 크롤러 떼를 방화벽 규칙 4개로 막았습니다. 점은 실제 빈도 그대로 날아갑니다.</p>
+        </div>
+        <dl class="wall__nums">
+          <div><dt data-i="wall_req">분당 요청</dt><dd id="wall-req">600</dd></div>
+          <div><dt data-i="wall_err">5분 동안 5xx 오류</dt><dd id="wall-err">1,300</dd></div>
+        </dl>
+        <div class="wall__ctrl">
+          <button type="button" class="btn btn--go" id="wall-run"></button>
+          <button type="button" class="switch" id="wall-switch" role="switch" aria-checked="false"><i></i><span data-i="wall_switch">방화벽 규칙 4개</span></button>
+        </div>
+      </div>
+      <p class="how" data-i="wall_how">Cloudflare 트래픽 분석으로 패턴을 찾고, 규칙을 켜기 전과 뒤를 같은 지표로 비교했습니다.</p>
+    </article>
 
-    <section id="results" class="sec">
-      <h2 class="h"><span data-i="h_results"></span></h2>
-      <p class="note" data-i="results_note"></p>
-      <div id="results-body"></div>
-    </section>
+    <article class="demo" id="demo-gate">
+      <div class="demo__head">
+        <h2 data-i="gate_h">코드는 에이전트가, 승인은 사람이</h2>
+        <p><span data-i="gate_p">코딩 에이전트를 규칙 58개, 훅 74개, 스킬 55개로 운영합니다(2026년 12월). 돈·삭제·고객 발송은 차단봉 앞에서 멈춥니다. 봉을 직접 끌어 올려 보세요.</span></p>
+      </div>
+      <div class="stage gate" id="gate">
+        <div class="seg" id="gate-tasks" role="group"></div>
+        <div class="gate__road">
+          <div class="gate__ticket" id="gate-ticket"></div>
+          <div class="gate__post"></div>
+          <div class="gate__arm" id="gate-arm"></div>
+          <span class="gate__from" data-i="gate_from">에이전트</span>
+          <span class="gate__to" data-i="gate_to">실서버</span>
+        </div>
+        <div class="stage__foot">
+          <button type="button" class="btn btn--go" id="gate-yes" data-i="gate_yes" disabled>승인</button>
+          <button type="button" class="btn btn--line" id="gate-no" data-i="gate_no" disabled>돌려보내기</button>
+          <p class="stage__say" id="gate-say" aria-live="polite"></p>
+        </div>
+      </div>
+    </article>
 
-    <section id="how" class="sec">
-      <h2 class="h" data-i="h_how"></h2>
-      <ol class="rules" id="rules"></ol>
-    </section>
+    <article class="demo demo--ferry" id="demo-ferry">
+      <div class="stage ferry" id="ferry"></div>
+      <div class="demo__side">
+        <h2 data-i="ferry_h">도크 페리</h2>
+        <p data-i="ferry_p">색이 맞는 승객을 배에 태우는 퍼즐 게임입니다. 기획부터 출시까지 혼자 했습니다. 줄을 눌러 한 판 해 보세요. 진짜 게임처럼, 자동 풀이 프로그램이 먼저 깨 본 판만 나옵니다.</p>
+        <div class="row">
+          <button type="button" class="btn btn--go" id="ferry-hint" data-i="ferry_hint">힌트</button>
+          <button type="button" class="btn btn--line" id="ferry-new" data-i="ferry_new">새 판</button>
+        </div>
+        <p class="stage__say" id="ferry-say" aria-live="polite"></p>
+        <ul class="facts">
+          <li><b>65</b><span data-i="ferry_f1">8일간 시험 빌드</span></li>
+          <li><b>13</b><span data-i="ferry_f2">언어</span></li>
+          <li><b>34</b><span data-i="ferry_f3">자동 검사</span></li>
+        </ul>
+        <p class="links"><a class="link" href="https://apps.apple.com/app/id6819957171" target="_blank" rel="noopener">App Store</a><a class="link" href="https://play.google.com/store/apps/details?id=com.littletide.dockferry" target="_blank" rel="noopener">Google Play</a><a class="link" href="https://testflight.apple.com/join/9jP6rraM" target="_blank" rel="noopener">TestFlight</a></p>
+      </div>
+    </article>
 
-    <section id="skills" class="sec">
-      <h2 class="h" data-i="h_skills"></h2>
-      <dl class="skills" id="skill-list"></dl>
-    </section>
+    <article class="demo demo--full" id="demo-ink">
+      <div class="stage ink" id="ink">
+        <video id="ink-video" src="assets/play/ink.mp4" poster="assets/play/ink.webp" muted loop playsinline preload="none" aria-label="잉크리퍼 게임 화면" data-label="ink_video"></video>
+        <canvas id="ink-cover" aria-hidden="true"></canvas>
+        <p class="ink__hint" id="ink-hint" data-i="ink_hint">문질러 먹을 걷어 보세요</p>
+      </div>
+      <div class="demo__head">
+        <h2 data-i="ink_h">잉크리퍼</h2>
+        <div>
+          <p data-i="ink_p">견습 저승사자가 되어 먹빛 저승길을 15분 동안 뚫고 가는 액션 로그라이크입니다. Unity로 혼자 만들고 있고, Mac 체험판은 135번째 빌드까지 나왔습니다. 길동무는 열 명입니다.</p>
+          <p class="how" data-i="ink_how">개인 프로젝트, 2026년 11월부터 개발 중. 게임 안 제목은 「저승꾼」입니다.</p>
+          <button type="button" class="btn btn--go" id="ink-play"></button>
+        </div>
+      </div>
+    </article>
 
-    <section id="contact" class="sec">
-      <h2 class="h" data-i="h_contact"></h2>
-      <p data-i="contact"></p>
-      <p class="cta"><a class="btn" href="mailto:woosuk547@naver.com">woosuk547@naver.com</a> <a class="btn ghost" href="assets/Wooseok_Lee_Resume_EN.pdf" target="_blank" rel="noopener" data-i="pdf"></a></p>
-    </section>
+    <article class="demo demo--repause" id="demo-repause">
+      <div class="demo__side">
+        <h2 data-i="repause_h">리포즈</h2>
+        <p data-i="repause_p">강원 홍천의 독채 풀빌라 예약 사이트입니다. 디자인부터 결제, 배포까지 혼자 만들었습니다. 일반·제휴 예약, 토스페이먼츠, 쿠폰, 보증금 분할 결제, 관리자 화면이 들어 있습니다.</p>
+        <p class="how" data-i="repause_how">외주(크리오스), 2026년 4월부터 9월. 지금도 운영 중입니다.</p>
+        <p class="links"><a class="link" href="https://repause.co.kr" target="_blank" rel="noopener">repause.co.kr</a></p>
+      </div>
+      <div class="stage repause">
+        <div class="repause__pc"><img src="assets/repause-long.webp" width="1265" height="4750" alt="리포즈 PC 화면" data-alt="repause_alt" loading="lazy" decoding="async"></div>
+        <img class="repause__m" src="assets/repause-phone.webp" width="560" height="1212" alt="" loading="lazy" decoding="async">
+      </div>
+    </article>
 
-    <footer class="foot" data-i="footer"></footer>
-  </main>
-</div>
+    <article class="demo demo--split demo--app" id="demo-app">
+      <div class="demo__side">
+        <h2 data-i="app_h">석 달 동안 앱 빌드 263번</h2>
+        <p data-i="app_p">입사 후 위홈 iOS·Android 앱의 수정과 개선은 모두 직접 했습니다. 날짜를 바꿔 스토어 빌드 번호를 보세요.</p>
+        <div class="seg" id="app-dates" role="group"></div>
+        <dl class="odo">
+          <div><dt data-i="app_ios">iOS, 125번 늘어남</dt><dd id="odo-ios"></dd></div>
+          <div><dt data-i="app_android">Android, 138번 늘어남</dt><dd id="odo-android"></dd></div>
+        </dl>
+        <p class="how" data-i="app_how">앱 안 영상 재생, 숙소 화면 스크롤 끊김, 구글 로그인 오류, 가격 필터, 메시지 사진 10장 전송 등을 고쳤습니다. Maestro 회귀 시나리오 8개로 점검합니다.</p>
+      </div>
+      <div class="stage app"><img src="assets/play/wehome-app.webp" data-en="assets/play/wehome-app-en.webp" width="412" height="581" alt="위홈 앱 숙소 화면" data-alt="app_alt" loading="lazy" decoding="async"></div>
+    </article>
+  </div>
 
-<script src="data.js?v=20261227a"></script>
-<script src="app.js?v=20261013d"></script>
+  <section class="sec" id="results">
+    <h2 data-i="h_results">그 밖의 성과</h2>
+    <div class="seg" id="filters" role="group"></div>
+    <ul class="results" id="results-list"></ul>
+  </section>
+
+  <section class="sec" id="about">
+    <h2 class="sr" data-i="nav_about">소개</h2>
+    <p class="about" data-i="about1">숙소 8,000곳이 넘는 공유숙박 플랫폼 위홈에서 웹&#8288;·&#8288;백엔드&#8288;·&#8288;AWS를 이끌고 iOS&#8288;·&#8288;Android 앱을 직접 고칩니다. 예약, 검색, 결제, 정산, 상담까지 맡습니다.</p>
+    <p class="about about--sub" data-i="about2">그 전에는 8년 동안 쇼핑몰과 여러 업종의 사이트를 만들고 운영하며 사용자와 운영자 양쪽에서 보는 눈을 길렀습니다. 지금은 Claude Code와 Cursor로 만들고, 자동 훅·코드 리뷰·실서버 확인으로 직접 검증합니다.</p>
+  </section>
+
+  <section class="sec" id="experience">
+    <h2 data-i="h_exp">경력</h2>
+    <div class="career" id="career"></div>
+  </section>
+
+  <section class="sec" id="how">
+    <h2 data-i="h_how">일하는 방식</h2>
+    <ol class="rules" id="rules"></ol>
+  </section>
+
+  <section class="sec" id="skills">
+    <h2 data-i="h_skills">기술</h2>
+    <dl class="skills" id="skill-list"></dl>
+  </section>
+
+  <section class="contact" id="contact">
+    <button type="button" class="contact__guest" id="hop" aria-label="인사하기"><img src="assets/play/guest-yellow.webp" width="165" height="176" alt=""></button>
+    <h2 data-i="h_contact">같이 일할 이야기를 들려주세요</h2>
+    <a class="contact__mail" href="mailto:woosuk547@naver.com">woosuk547@naver.com</a>
+    <div class="row row--mid">
+      <button type="button" class="btn btn--go" id="copy" data-i="copy">메일 주소 복사</button>
+      <a class="btn btn--line" href="assets/Wooseok_Lee_Resume_KO.pdf" target="_blank" rel="noopener" data-pdf="ko" data-pdf-en="en" data-i="pdf_main">PDF 이력서</a>
+    </div>
+    <p class="links links--mid"><a class="link" href="https://github.com/Sinabro-wooseok" target="_blank" rel="noopener">GitHub</a><a class="link" href="https://www.linkedin.com/in/%EC%9A%B0%EC%84%9D-%EC%9D%B4-77a868433" target="_blank" rel="noopener">LinkedIn</a><a class="link" href="assets/Wooseok_Lee_Resume_EN.pdf" target="_blank" rel="noopener" data-pdf="en" data-pdf-en="ko" data-i="pdf_other">영문 PDF</a></p>
+    <p class="how" data-i="where">경기 고양시, GMT+9. 출근과 재택 모두 가능합니다.</p>
+  </section>
+</main>
+<footer class="foot" data-i="footer">© 2026 이우석. 빌드 도구와 라이브러리 없이 HTML·CSS·JavaScript로 만들었습니다.</footer>
 </body>
 </html>

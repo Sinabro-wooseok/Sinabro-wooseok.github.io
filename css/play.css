@@ -1,0 +1,83 @@
+/* 직접 만든 것: 도크 페리, 잉크리퍼, 리포즈, 위홈 앱 */
+.demo--ferry { display: grid; grid-template-columns: minmax(0, 480px) 1fr; gap: clamp(32px, 6vw, 88px); align-items: center; }
+.ferry { --u: 480px; aspect-ratio: 10 / 13; overflow: hidden; background: #19b9c4; user-select: none; -webkit-user-select: none; }
+.ferry__sea { position: absolute; inset: 0 0 58%; background: url(../assets/play/sea.webp) 50% 40% / cover; }
+.ferry__dock { position: absolute; inset: 38% 0 0; background: url(../assets/play/dock.webp) 50% 0 / 100% 100%; border-top: 5px solid #1c2450; }
+.ferry__bench { position: absolute; left: 9%; right: 9%; top: 41.5%; height: 12.5%; display: grid; grid-template-columns: repeat(4, 1fr); padding: 0 1%; border-radius: calc(var(--u) * .035); background: #1c2450; }
+.ferry__bench i { place-self: center; width: 62%; aspect-ratio: 1; border-radius: 50%; background: #394377; }
+.ferry__lane { position: absolute; top: 55.5%; width: 18%; height: 40.5%; border-radius: calc(var(--u) * .04); background: rgb(28 36 80 / .2); touch-action: manipulation; transition: background-color .15s; }
+.ferry__lane:hover:not(:disabled) { background: rgb(28 36 80 / .32); }
+.ferry__lane:disabled { background: rgb(28 36 80 / .1); cursor: default; }
+.ferry__lane:focus-visible { outline: 4px solid #fff; outline-offset: -4px; }
+.ferry__lane.is-hint { background: var(--yellow); }
+.guest, .boat { position: absolute; left: 0; top: 0; pointer-events: none; will-change: transform; }
+.guest { z-index: 3; width: calc(var(--u) * .148); margin: calc(var(--u) * -.079) 0 0 calc(var(--u) * -.074); transition: transform .43s cubic-bezier(.4, 0, .2, 1); }
+.guest img { width: 100%; transition: scale .3s var(--ease); }
+.guest.is-pressed img { scale: 1.06 .9; transition-duration: .05s; transform-origin: 50% 100%; }
+.boat { z-index: 2; width: calc(var(--u) * .56); margin: calc(var(--u) * -.165) 0 0 calc(var(--u) * -.28); transition: transform .95s cubic-bezier(.45, 0, .2, 1); }
+.boat img { width: 100%; }
+.guest.is-sailing { transition: transform .95s cubic-bezier(.45, 0, .2, 1); }
+.boat--hull { z-index: 4; clip-path: inset(57% 0 0); }
+.is-dealing :is(.guest, .boat) { transition: none; }
+.facts { display: flex; gap: 14px clamp(18px, 3vw, 36px); padding-top: 6px; }
+.facts b { display: block; font-size: 40px; font-weight: 820; line-height: 1.1; letter-spacing: -.05em; }
+.facts span { display: block; overflow-wrap: normal; font-size: 15px; line-height: 1.45; color: var(--soft); }
+
+/* 잉크리퍼: 화면 폭을 다 쓰는 어두운 무대 */
+.demo--full { max-width: none; padding: 0; }
+.demo--full .demo__head { max-width: calc(var(--wide) + var(--edge) * 2); margin: 40px auto 0; padding: 0 var(--edge); align-items: start; }
+.ink { border-radius: 0; overflow: hidden; background: #0b0c10; }
+.ink video { width: 100%; aspect-ratio: 1120 / 616; max-height: 86vh; object-fit: cover; object-position: 60% 30%; }
+.ink canvas { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: pan-y; cursor: crosshair; transition: opacity .9s; }
+.ink.is-clear canvas { opacity: 0; pointer-events: none; }
+.ink__hint { position: absolute; left: max(var(--edge), calc((100% - var(--wide)) / 2)); top: 50%; max-width: 9em; margin-top: -1.1em; color: #f4f4f1; font-size: clamp(24px, 3vw, 40px); font-weight: 720; line-height: 1.2; letter-spacing: -.03em; pointer-events: none; transition: opacity .4s; }
+.ink:is(.is-touched, .is-clear) .ink__hint { opacity: 0; }
+
+/* 리포즈: 긴 화면이 스크롤을 따라 흐른다 */
+.demo--repause { display: grid; grid-template-columns: 1.5fr minmax(280px, .8fr); gap: clamp(32px, 6vw, 88px); align-items: center; }
+.demo--repause .demo__side { order: 2; }
+.repause { background: none; padding: 0 9% 40px 0; }
+.repause__pc { aspect-ratio: 1265 / 800; overflow: auto; border-radius: 20px; background: var(--wash); box-shadow: 0 0 0 1px var(--line), 0 24px 48px -28px rgb(0 0 0 / .4); overscroll-behavior: auto; scrollbar-width: none; }
+.repause__pc img { width: 100%; }
+.repause__m { position: absolute; right: 0; bottom: 0; width: 26%; border-radius: 20px; box-shadow: 0 0 0 5px var(--paper), 0 24px 44px -20px rgb(0 0 0 / .5); }
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .demo--repause { view-timeline: --repause; }
+    .repause__pc { overflow: hidden; }
+    .repause__pc img { animation: stroll linear both; animation-timeline: --repause; animation-range: entry 60% exit 40%; }
+    @keyframes stroll { to { transform: translateY(-74%); } }
+  }
+}
+
+/* 위홈 앱 */
+.demo--app { grid-template-columns: 1fr minmax(0, 440px); }
+.odo { display: flex; flex-wrap: wrap; gap: 20px 56px; }
+.odo dt { font-size: 15px; font-weight: 600; color: var(--soft); }
+.odo dd { position: relative; display: flex; width: max-content; margin: 0 0 0 -.05em; transition: transform .9s var(--ease); font-size: clamp(68px, 9.6vw, 132px); font-weight: 860; line-height: 1; letter-spacing: -.05em; font-variant-numeric: tabular-nums; }
+.odo i { display: block; height: 1em; overflow: hidden; }
+.odo s { display: block; transition: transform .9s var(--ease); }
+.odo i:nth-of-type(2) s { transition-duration: 1.05s; }
+.odo i:nth-of-type(3) s { transition-duration: 1.2s; }
+.app { padding: 44px 44px 0; overflow: hidden; }
+.app img { width: 100%; aspect-ratio: 412 / 581; object-fit: cover; object-position: 50% 0; border-radius: 34px 34px 0 0; box-shadow: 0 0 0 8px #15161a; }
+
+@media (max-width: 860px) {
+  .demo--ferry, .demo--repause, .demo--app { grid-template-columns: 1fr; }
+  .demo--repause .demo__side { order: 0; }
+  .ferry { width: 100%; max-width: 480px; margin: 0 auto; }
+  /* 판 바로 아래에 단추와 안내가 와야 누른 결과가 한 화면에 보인다 */
+  .demo--ferry { gap: 20px; }
+  .demo--ferry .demo__side { display: flex; flex-direction: column; }
+  .demo--ferry .row { order: -2; margin-top: 0; }
+  .demo--ferry .stage__say { order: -1; min-height: 1.6em; margin-top: 12px; }
+  .demo--ferry h2 { margin-top: 20px; }
+  .facts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+  .app { max-width: 440px; }
+}
+@media (max-width: 560px) {
+  .ink video { aspect-ratio: 4 / 5; object-position: 66% 30%; }
+  .ink__hint { top: auto; bottom: 24px; max-width: none; }
+  .repause { padding-right: 5%; padding-bottom: 34px; }
+  .repause__m { width: 32%; border-radius: 14px; }
+  .app { padding: 32px 36px 0; }
+}
