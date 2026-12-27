@@ -38,7 +38,7 @@ export const EN = {
   about2: 'Before that, eight years of building and running e-commerce and client sites taught me to see both the customer’s side and the operator’s. Today I build with Claude Code and Cursor, and verify with hooks, code review and production checks.',
   h_exp: 'Experience', h_how: 'How I work', h_skills: 'Skills',
   h_contact: 'Tell me what you are building', copy: 'Copy email address',
-  where: 'Goyang, Seoul area, GMT+9. On-site or remote.',
+  where: 'Goyang, near Seoul, GMT+9',
   footer: '© 2026 Wooseok Lee. Plain HTML, CSS and JavaScript. No build step, no libraries.',
 };
 

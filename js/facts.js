@@ -48,8 +48,8 @@ export const RESULTS = [
 // from·to는 연도 + (달 - 1)/12
 export const JOBS = [
   { from: 2026, to: 2027, url: 'https://www.wehome.me/',
-    ko: ['위홈', '풀스택 개발자, 기술·운영 총괄', '2026.01 — 현재', '웹(PHP·JS), 백엔드 API, MySQL, AWS와 iOS·Android 앱. 에어비앤비·아고다·Channex·투지아 연동, 결제와 정산, 외부 서비스 30여 개와 정기 작업을 운영합니다.'],
-    en: ['Wehome', 'Full-Stack Engineer, Head of Technology & Operations', 'Jan 2026 – Present', 'Web (PHP, JS), backend APIs, MySQL, AWS and the iOS and Android apps. Airbnb, Agoda, Channex and Tujia integrations, payments and settlement, 30+ external services and their scheduled jobs.'] },
+    ko: ['위홈', '풀스택 개발자, 기술·운영 총괄', '2026.01 — 현재', '웹(PHP·JS), 백엔드 API, MySQL, AWS와 iOS·Android 앱. 에어비앤비 연동과 외부 달력 동기화, 아고다·투지아 API 개발(시범), 결제와 정산, 외부 서비스 30여 개와 정기 작업을 운영합니다.'],
+    en: ['Wehome', 'Full-Stack Engineer, Head of Technology & Operations', 'Jan 2026 – Present', 'Web (PHP, JS), backend APIs, MySQL, AWS and the iOS and Android apps. Airbnb integration and external calendar sync, Agoda and Tujia APIs (in pilot), payments and settlement, 30+ external services and their scheduled jobs.'] },
   { from: 2025 + 4 / 12, to: 2026 + 1 / 12, url: 'https://thechoomo.co.kr/',
     ko: ['더추모', '웹개발자, 팀장(5명)', '2025.05 — 2026.01', '웹사이트를 단독으로 만들고 운영했습니다. 실시간 알림톡, 개발자가 아니어도 쓰는 관리자 화면.'],
     en: ['The Choomo', 'Web Developer, Team Lead (5)', 'May 2025 – Jan 2026', 'Built and ran the company website alone: real-time KakaoTalk alerts and a self-serve admin.'] },
@@ -75,5 +75,5 @@ export const SKILLS = [
   { ko: '앱·게임', en: 'Apps & games', v: 'Swift (iOS), Java (Android), Capacitor, Unity (C#), Maestro' },
   { ko: '클라우드', en: 'Cloud', v: 'AWS (EC2, RDS, Bedrock, CloudWatch), Cloudflare WAF, Sentry, Elasticsearch' },
   { ko: 'AI', en: 'AI', v: 'Claude Code, Claude API, MCP, AWS Bedrock, Cursor, Gemma' },
-  { ko: '외부 연동', en: 'Integrations', v: 'Airbnb, Agoda YCS, Channex, Tujia, Booking iCal, 5 payment gateways', koV: 'Airbnb, Agoda YCS, Channex, Tujia, Booking iCal, 결제사 5곳' },
+  { ko: '외부 연동', en: 'Integrations', v: 'Airbnb GraphQL, iCal (Booking.com, Agoda), Agoda YCS and Tujia APIs (pilot), 5 payment gateways', koV: 'Airbnb GraphQL, iCal(부킹닷컴·아고다), Agoda YCS·투지아 API(시범), 결제사 5곳' },
 ];
